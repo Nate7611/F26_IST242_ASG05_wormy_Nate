@@ -50,8 +50,33 @@ def drawWorm(DISPLAYSURF, wormCoords, direction=RIGHT):
         wormCoords (list): Current worm segments; index 0 is the head.
         direction  (str):  Current movement direction (for eye orientation).
     """
-    # TODO: implement this function
-    pass
+    for i, coord in enumerate(wormCoords):
+        px = coord['x'] * CELLSIZE
+        py = coord['y'] * CELLSIZE
+        inner = HEADGREEN if i == HEAD else GREEN
+        pygame.draw.rect(DISPLAYSURF, DARKGREEN,
+                         pygame.Rect(px + 1, py + 1, CELLSIZE - 2, CELLSIZE - 2),
+                         border_radius=6)
+        pygame.draw.rect(DISPLAYSURF, inner,
+                         pygame.Rect(px + 4, py + 4, CELLSIZE - 8, CELLSIZE - 8),
+                         border_radius=4)
+
+    head = wormCoords[HEAD]
+    px = head['x'] * CELLSIZE
+    py = head['y'] * CELLSIZE
+
+    eyeOffsets = {
+        UP:    [(6, 6),  (14, 6)],
+        DOWN:  [(6, 14), (14, 14)],
+        LEFT:  [(6, 6),  (6, 14)],
+        RIGHT: [(14, 6), (14, 14)],
+    }
+    pupilShift = {UP: (0, -1), DOWN: (0, 1), LEFT: (-1, 0), RIGHT: (1, 0)}
+
+    dx, dy = pupilShift.get(direction, (1, 0))
+    for ex, ey in eyeOffsets.get(direction, eyeOffsets[RIGHT]):
+        pygame.draw.circle(DISPLAYSURF, WHITE, (px + ex, py + ey), 3)
+        pygame.draw.circle(DISPLAYSURF, BLACK, (px + ex + dx, py + ey + dy), 1)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
