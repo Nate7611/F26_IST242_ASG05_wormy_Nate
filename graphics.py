@@ -104,8 +104,15 @@ def drawApple(DISPLAYSURF, coord):
         DISPLAYSURF  : Active pygame display surface.
         coord (dict): {'x': int, 'y': int} grid position of the apple.
     """
-    # TODO: implement this function
-    pass
+    px = coord['x'] * CELLSIZE
+    py = coord['y'] * CELLSIZE
+
+    pygame.draw.circle(DISPLAYSURF, RED, (px + 10, py + 11), 8)
+    pygame.draw.ellipse(DISPLAYSURF, (160, 20, 20),
+                        pygame.Rect(px + 4, py + 11, 12, 7))
+    pygame.draw.rect(DISPLAYSURF, LEAF_GREEN,
+                     pygame.Rect(px + 9, py + 1, 5, 4))
+    pygame.draw.circle(DISPLAYSURF, APPLE_SHINE, (px + 7, py + 8), 2)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
