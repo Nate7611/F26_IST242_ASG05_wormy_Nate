@@ -42,8 +42,7 @@ WORMY — Main Entry Point
 ================================================================================
 Course        : IST 242 — Intermediate Python Programming
 Project       : Wormy Snake Game
-Your Name     : ___________________________
-Student ID    : ___________________________
+Your Name     : Nate Downey
 
 Instructions:
     1. Implement all TODO functions in logic.py  (Tasks 1-6)
@@ -206,6 +205,14 @@ def runGame():
             return
         if isSelfCollision(wormCoords):
             return
+        
+        DISPLAYSURF.fill(BGCOLOR)
+        drawGrid(DISPLAYSURF)
+        drawWorm(DISPLAYSURF, wormCoords, direction)
+        drawApple(DISPLAYSURF, apple)
+        drawScore(DISPLAYSURF, BASICFONT, getScore(wormCoords))
+        pygame.display.update()
+        FPSCLOCK.tick(FPS)
 
 
 if __name__ == '__main__':
