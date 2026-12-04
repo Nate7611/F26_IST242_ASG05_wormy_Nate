@@ -199,6 +199,13 @@ def runGame():
                     continue
                 if not isOppositeDirection(direction, newDir):
                     direction = newDir
+                    
+        wormCoords.insert(0, getNewHead(wormCoords, direction))
+        
+        if isWallCollision(wormCoords):
+            return
+        if isSelfCollision(wormCoords):
+            return
 
 
 if __name__ == '__main__':
