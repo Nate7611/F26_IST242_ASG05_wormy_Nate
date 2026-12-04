@@ -115,8 +115,11 @@ def isSelfCollision(wormCoords):
                 {'x':5,'y':6}, {'x':5,'y':5}]
         isSelfCollision(worm)  ->  True   (head matches last segment)
     """
-    # TODO: implement this function
-    pass
+    head = wormCoords[HEAD]
+    for segment in wormCoords[1:]:
+        if segment['x'] == head['x'] and segment['y'] == head['y']:
+            return True
+    return False
 
 
 # ─────────────────────────────────────────────────────────────────────────────
