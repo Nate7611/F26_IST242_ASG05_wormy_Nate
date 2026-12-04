@@ -50,8 +50,11 @@ def getNewHead(wormCoords, direction):
         - Do NOT modify wormCoords.
         - Return a brand-new dict; do not reuse the existing head dict.
     """
-    # TODO: implement this function
-    pass
+    head = wormCoords[HEAD]
+    if direction == LEFT:
+        return {'x': head['x'] - 1, 'y': head['y']}
+    if direction == RIGHT:
+        return {'x': head['x'] + 1, 'y': head['y']}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
