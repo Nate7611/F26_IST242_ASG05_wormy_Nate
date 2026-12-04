@@ -55,6 +55,11 @@ def getNewHead(wormCoords, direction):
         return {'x': head['x'] - 1, 'y': head['y']}
     if direction == RIGHT:
         return {'x': head['x'] + 1, 'y': head['y']}
+    if direction == UP:
+        return {'x': head['x'], 'y': head['y'] - 1}
+    if direction == DOWN:
+        return {'x': head['x'], 'y': head['y'] + 1}
+    return {'x': head['x'], 'y': head['y']}
 
 
 # ─────────────────────────────────────────────────────────────────────────────
