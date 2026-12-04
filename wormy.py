@@ -175,6 +175,14 @@ def runGame():
     ]
     direction = RIGHT
     apple = getRandomLocation()
+    
+    while True:
+        for event in pygame.event.get():
+            if event.type == QUIT:
+                terminate()
+            elif event.type == KEYDOWN:
+                if event.key == K_ESCAPE:
+                    terminate()
 
 
 if __name__ == '__main__':
