@@ -183,6 +183,22 @@ def runGame():
             elif event.type == KEYDOWN:
                 if event.key == K_ESCAPE:
                     terminate()
+            elif event.type == KEYDOWN:
+                if event.key in (K_LEFT, K_a):
+                    newDir = LEFT
+                elif event.key in (K_RIGHT, K_d):
+                    newDir = RIGHT
+                elif event.key in (K_UP, K_w):
+                    newDir = UP
+                elif event.key in (K_DOWN, K_s):
+                    newDir = DOWN
+                elif event.key == K_ESCAPE:
+                    terminate()
+                    continue
+                else:
+                    continue
+                if not isOppositeDirection(direction, newDir):
+                    direction = newDir
 
 
 if __name__ == '__main__':
